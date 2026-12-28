@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, MessageCircle, AlertTriangle, HelpCircle, Activity, Users, UserMinus, History, Filter, TrendingUp, TrendingDown, Minus, RefreshCw, ThumbsUp, AlertCircle } from 'lucide-react';
+import { PANEN_OMSET_GROUP_NAMES } from '../../groupDisplayNames';
 
 const API_BASE = 'https://wa-monitoring-be.rumahsiapkerja.com';
 
@@ -319,7 +320,7 @@ export default function SummaryView({ groupId }: { groupId: string }) {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
-                {group?.name || group?.remoteJid || 'Loading...'}
+                {PANEN_OMSET_GROUP_NAMES[group?.remoteJid] || group?.name || group?.remoteJid || 'Loading...'}
               </h1>
               <p className="text-gray-500 dark:text-gray-400 mt-1 flex items-center gap-2">
                 Chat Summary Report
