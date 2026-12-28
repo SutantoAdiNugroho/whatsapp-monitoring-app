@@ -4,6 +4,14 @@ import Link from 'next/link';
 import { Users, Activity, Settings, LogOut } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
+// SEMENTARA untuk program Panen Omset; hapus mapping/filter ini setelah masa program agar daftar kembali memakai seluruh grup dan nama dari API.
+const PANEN_OMSET_GROUP_NAMES: Record<string, string> = {
+  '120363434387815864@g.us': 'Panen Omset 2026 - Bali',
+  '120363433347631373@g.us': 'Panen Omset 2026 - Yogyakarta & sekitarnya',
+  '120363415577585079@g.us': 'Panen Omset 2026 - Jakarta & sekitarnya',
+  '120363343491088015@g.us': 'Panen Omset 2026',
+};
+
 export default function Home() {
   const [user, setUser] = useState<{ username: string; role: string } | null>(null);
   const [groups, setGroups] = useState<any[]>([]);
@@ -12,6 +20,12 @@ export default function Home() {
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
   const [loginError, setLoginError] = useState('');
   const [saving, setSaving] = useState(false);
+  const visibleGroups = groups
+    .filter((group: any) => PANEN_OMSET_GROUP_NAMES[group.remoteJid])
+    .map((group: any) => ({
+      ...group,
+      displayName: PANEN_OMSET_GROUP_NAMES[group.remoteJid],
+    }));
 
   useEffect(() => {
     const savedUser = localStorage.getItem('user');
@@ -163,7 +177,7 @@ export default function Home() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">WhatsApp Monitor</h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Monitoring {groups.length} active groups</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Monitoring {visibleGroups.length} active groups</p>
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -187,7 +201,7 @@ export default function Home() {
         </header>
 
         <main>
-          {groups.length === 0 ? (
+          {visibleGroups.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
               <Users size={48} className="mx-auto text-gray-300 dark:text-gray-700 mb-4" />
               <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100">No Groups Found</h3>
@@ -195,7 +209,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {groups.map((group: any) => (
+              {visibleGroups.map((group: any) => (
                 <Link 
                   href={`/summary/${group.id}`} 
                   key={group.id}
@@ -205,7 +219,7 @@ export default function Home() {
                     <Users size={20} />
                   </div>
                   <h3 className="font-semibold text-lg text-gray-900 dark:text-gray-100 mb-2 pr-8 truncate">
-                    {group.name || group.remoteJid}
+                    {group.displayName}
                   </h3>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-gray-500 dark:text-gray-400 truncate w-full">

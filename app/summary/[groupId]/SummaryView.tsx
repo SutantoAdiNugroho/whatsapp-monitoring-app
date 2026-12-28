@@ -533,8 +533,8 @@ export default function SummaryView({ groupId }: { groupId: string }) {
             </div>
           </section>
 
-          {/* Foster Parent Conversation Report */}
-          <section className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm md:col-span-2 lg:col-span-3">
+          {/* SEMENTARA untuk program Panen Omset; tampilkan kembali laporan ini setelah masa program selesai. */}
+          <section hidden className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm md:col-span-2 lg:col-span-3">
             <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-4">
               <div>
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
